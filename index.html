@@ -1,107 +1,450 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#5269a8">
-<title>Thành phố ước mơ – Nghề em mơ ước</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thành phố ước mơ - Nghề em mơ ước</title>
 <style>
-:root{--ink:#263653;--muted:#63718b;--blue:#5269a8;--pale:#eef3ff;--gold:#f3c96b;--line:#e4e9f2}
-*{box-sizing:border-box}body{margin:0;background:#f7f9fd;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
-button{font:inherit;cursor:pointer}.wrap{max-width:1060px;margin:auto;padding:20px}
-.hero{position:relative;overflow:hidden;text-align:center;padding:34px 20px 28px;border-radius:26px;background:linear-gradient(125deg,#dff3ff,#e9e7ff 55%,#fff0d8)}
-.hero .train{font-size:42px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:#5269a8}.hero h1{margin:6px 0;color:#354b80;font-size:clamp(28px,5vw,43px);line-height:1.15}.hero p{margin:8px auto 0;max-width:650px;color:#536482}
-.intro{margin:20px 0 12px;display:flex;justify-content:space-between;align-items:end;gap:10px}.intro h2{font-size:21px;margin:0}.intro span{font-size:13px;color:var(--muted)}
-.jobs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.job{border:2px solid var(--line);background:white;border-radius:18px;padding:14px 8px;color:var(--ink);text-align:center;transition:.18s;min-width:0}
-.job:hover{transform:translateY(-2px);border-color:#aab9e5}.job.active{border-color:var(--blue);background:#f0f3ff;box-shadow:0 5px 16px #5269a822}
-.job .emoji{display:block;font-size:38px;margin-bottom:4px}.job strong{display:block;font-size:14px}.job small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
-.card{margin-top:18px;background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 28px #24385b0a}
-.cardhead{padding:20px;background:linear-gradient(110deg,#edf5ff,#f6f0ff);display:flex;align-items:center;gap:15px}.bigemoji{font-size:55px;line-height:1}.pill{display:inline-block;border-radius:30px;padding:4px 10px;background:#e1eaff;color:#405995;font-size:11px;font-weight:800;letter-spacing:.4px}.cardhead h2{margin:5px 0 2px;font-size:24px;color:#354b80}.cardhead p{margin:0;color:#596985;font-size:14px}
-.content{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.info{padding:15px;border-radius:15px;background:#f8fafd;border:1px solid #edf0f5}.info h3{font-size:15px;margin:0 0 6px;color:#405995}.info p{margin:0;color:#48566f;font-size:14px}
-.fun{grid-column:1/-1;background:#fff7e8;border-color:#f8e6bd}.fun h3{color:#94651c}
-.share{margin-top:18px;padding:20px;border:2px dashed #cbd5f1;border-radius:22px;background:#f0f3ff}.share h2{text-align:center;margin:0;color:#405995;font-size:22px}.share .sub{text-align:center;color:#627195;font-size:13px;margin:4px 0 14px}.questions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.q{background:white;border:1px solid #e1e7f4;border-radius:13px;padding:12px;font-size:14px}.q b{color:#405995}
-.reminder{margin-top:18px;text-align:center;border-radius:20px;padding:20px;background:linear-gradient(110deg,#fff5df,#fff0e9);border:1px solid #f5e2bd}.reminder .icon{font-size:30px}.reminder h2{font-size:19px;color:#855d22;margin:5px 0}.reminder p{margin:0 auto;max-width:650px;font-size:14px;color:#765d3b}
-.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}.controls button{border:0;border-radius:12px;padding:10px 15px;font-weight:700}.secondary{background:#e9eefb;color:#405995}.primary{background:#5269a8;color:white}.counter{font-size:13px;color:var(--muted)}
-footer{text-align:center;color:#8993a7;font-size:12px;padding:12px 0 5px}
-@media(max-width:700px){.wrap{padding:12px}.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}.job:last-child{grid-column:1/-1}.content{grid-template-columns:1fr}.fun{grid-column:auto}.questions{grid-template-columns:1fr}.cardhead{padding:16px}.bigemoji{font-size:46px}.cardhead h2{font-size:21px}.intro{align-items:start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+:root {
+  --blue:#3986e8;
+  --purple:#8865d9;
+  --pink:#ff829c;
+  --yellow:#ffd66b;
+  --green:#50bd91;
+  --ink:#263653;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(135deg,#eaf7ff,#fff5ed,#f6efff);
+}
+button,input {font:inherit}
+button {cursor:pointer}
+header {
+  background:white;
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  box-shadow:0 3px 15px #0000000b;
+}
+.logo {font-size:23px;font-weight:900;color:#e58b43}
+nav {display:flex;gap:8px;flex-wrap:wrap}
+nav button,.btn {
+  border:0;border-radius:14px;padding:12px 17px;
+  background:#eef3ff;color:#455a83;font-weight:bold;
+}
+nav button:hover,.btn:hover {transform:translateY(-2px)}
+main {max-width:1150px;margin:auto;padding:24px 18px}
+.hero {
+  padding:45px 35px;
+  border-radius:30px;
+  background:linear-gradient(120deg,#ffe9ac,#ffdce8,#dceeff);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+}
+.hero h1 {font-size:clamp(34px,5vw,58px);margin:15px 0}
+.hero p {font-size:18px;line-height:1.7;max-width:650px}
+.hero-art {font-size:110px}
+.primary {
+  background:linear-gradient(120deg,#ff9c62,#ff758d);
+  color:white;border:0;padding:15px 24px;
+  border-radius:15px;font-weight:bold;
+}
+.section-title {text-align:center;margin:35px 0 22px}
+.section-title h2 {font-size:29px;margin-bottom:8px}
+.career-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(205px,1fr));
+  gap:17px;
+}
+.career-card {
+  background:white;border-radius:22px;padding:20px;
+  text-align:center;cursor:pointer;
+  border:3px solid transparent;
+  box-shadow:0 7px 20px #385b8412;
+  transition:.2s;
+}
+.career-card:hover {transform:translateY(-6px);border-color:#a9caff}
+.career-card .emoji {font-size:65px}
+.career-card h3 {margin:12px 0 5px}
+.career-card p {color:#71809a}
+.panel {
+  background:white;border-radius:24px;padding:25px;
+  margin-top:22px;box-shadow:0 7px 24px #385b8412;
+}
+.hidden {display:none!important}
+.back {margin-bottom:15px}
+.detail-head {
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  padding:18px;border-radius:20px;background:#eef6ff;
+}
+.detail-emoji {font-size:75px}
+.info-grid {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:13px;margin:20px 0;
+}
+.info {
+  padding:17px;border-radius:17px;background:#f4f7ff;
+  line-height:1.6;
+}
+.info b {display:block;margin-bottom:7px;color:#477bd0}
+.question {
+  background:#fff8e8;border-radius:18px;padding:20px;margin-top:17px;
+}
+.answer {
+  display:block;width:100%;text-align:left;
+  margin:9px 0;padding:13px 15px;border-radius:12px;
+  border:2px solid #e5eaf4;background:white;color:var(--ink);
+}
+.answer:hover {border-color:#78a8ed}
+.answer.correct {background:#dcf8e9;border-color:#48b77d}
+.answer.wrong {background:#ffe5e5;border-color:#ee8585}
+.feedback {font-weight:bold;margin-top:12px}
+.search-row {display:flex;gap:10px;flex-wrap:wrap}
+.search-row input {
+  flex:1;min-width:200px;padding:14px;
+  border:2px solid #dce5f4;border-radius:13px;
+}
+.search-row button {
+  border:0;border-radius:13px;background:var(--blue);
+  color:white;padding:13px 22px;font-weight:bold;
+}
+.drop-list {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:13px;margin-top:20px;
+}
+.drop-item {
+  padding:18px;background:#f1f5ff;border:2px dashed #a7b9e5;
+  border-radius:17px;text-align:center;min-height:100px;
+}
+.tool {
+  background:#fff1cf;padding:12px;border-radius:12px;
+  margin:7px;display:inline-block;cursor:grab;
+  font-weight:bold;
+}
+.drop-item.over {background:#dff8ec;border-color:#50bd91}
+.score {
+  display:inline-block;padding:9px 15px;
+  background:#fff0bf;border-radius:30px;font-weight:bold;
+}
+footer {text-align:center;padding:30px;color:#71809a}
+@media(max-width:600px) {
+  .hero {padding:28px 20px}
+  .hero-art {font-size:75px}
+  header {justify-content:center}
+}
 </style>
 </head>
 <body>
-<main class="wrap">
-<header class="hero">
-  <div class="train" aria-hidden="true">🚂 🌈 🏙️</div>
-  <div class="eyebrow">CHÀO MỪNG CÁC NHÀ KHÁM PHÁ NHÍ</div>
-  <h1>THÀNH PHỐ ƯỚC MƠ</h1>
-  <p><strong>Nơi những ước mơ nghề nghiệp bắt đầu!</strong><br>Mỗi nghề nghiệp là một sắc màu làm đẹp cho cuộc sống. Hãy cùng khám phá nhé!</p>
+
+<header>
+  <div class="logo">🚂 THÀNH PHỐ ƯỚC MƠ</div>
+  <nav>
+    <button onclick="home()">🏠 Trang chủ</button>
+    <button onclick="showExplore()">🔎 Khám phá nghề</button>
+    <button onclick="showGame()">🎮 Thử thách</button>
+  </nav>
 </header>
 
-<div class="intro"><h2>🗺️ Bản đồ thành phố</h2><span>Chọn một khu phố để khám phá (5 nghề nghiệp)</span></div>
-<nav class="jobs" aria-label="Chọn nghề nghiệp" id="jobList">
-  <button class="job active" data-index="0" aria-pressed="true"><span class="emoji">👩‍🏫</span><strong>Giáo viên</strong><small>Thành phố Tri thức</small></button>
-  <button class="job" data-index="1" aria-pressed="false"><span class="emoji">👩‍⚕️</span><strong>Bác sĩ</strong><small>Thành phố Sức khỏe</small></button>
-  <button class="job" data-index="2" aria-pressed="false"><span class="emoji">👨‍🚒</span><strong>Lính cứu hỏa</strong><small>Thành phố Bình yên</small></button>
-  <button class="job" data-index="3" aria-pressed="false"><span class="emoji">👨‍🍳</span><strong>Đầu bếp</strong><small>Thành phố Hương vị</small></button>
-  <button class="job" data-index="4" aria-pressed="false"><span class="emoji">🎤</span><strong>Phóng viên</strong><small>Thành phố Tin tức</small></button>
-</nav>
-
-<section class="card" aria-live="polite">
-  <div class="cardhead">
-    <div class="bigemoji" id="emoji">👩‍🏫</div>
-    <div><span class="pill" id="city">THÀNH PHỐ TRI THỨC</span><h2 id="title">NGHỀ GIÁO VIÊN</h2><p id="slogan">Người gieo mầm tri thức và chắp cánh ước mơ.</p></div>
+<main>
+<section id="homePage">
+  <div class="hero">
+    <div>
+      <span>🌈 CHÀO MỪNG NHÀ KHÁM PHÁ NHÍ!</span>
+      <h1>Thành phố<br>ước mơ</h1>
+      <p>Mỗi nghề nghiệp là một cánh cửa thú vị.
+      Hãy chọn nghề em tò mò, khám phá công việc
+      và thử sức với những thử thách vui nhộn nhé!</p>
+      <button class="primary" onclick="document.getElementById('careers').scrollIntoView({behavior:'smooth'})">
+        Bắt đầu khám phá ✨
+      </button>
+    </div>
+    <div class="hero-art">🏙️🚀</div>
   </div>
-  <div class="content">
-    <article class="info"><h3>🔎 1. Nghề này làm những công việc gì?</h3><p id="work">Giáo viên giảng dạy, hướng dẫn học sinh học tập, tổ chức các hoạt động giáo dục và giúp học sinh phát triển kiến thức, kỹ năng.</p></article>
-    <article class="info"><h3>💡 2. Người làm nghề cần có những gì?</h3><p id="skills">Có kiến thức chuyên môn, sự kiên nhẫn, lòng yêu thương học sinh, khả năng giao tiếp và tinh thần trách nhiệm.</p></article>
-    <article class="info"><h3>❤️ 3. Nghề nghiệp đóng góp gì cho xã hội?</h3><p id="value">Giúp thế hệ trẻ có kiến thức, biết sống tốt và góp phần xây dựng tương lai đất nước.</p></article>
-    <article class="info"><h3>🧰 4. Những vật dụng thường gắn với nghề</h3><p id="tools">Sách, vở, bảng, phấn, máy tính và đồ dùng dạy học.</p></article>
-    <article class="info fun"><h3>🌟 Điều thú vị về nghề</h3><p id="fun">Mỗi ngày, giáo viên có cơ hội gặp gỡ, đồng hành và chứng kiến sự tiến bộ của học sinh.</p></article>
+
+  <div class="section-title" id="careers">
+    <h2>🌟 Thành phố có những nghề gì?</h2>
+    <p>Hãy chọn một nghề nghiệp em muốn tìm hiểu!</p>
+  </div>
+  <div class="career-grid" id="careerGrid"></div>
+</section>
+
+<section id="detailPage" class="hidden">
+  <button class="btn back" onclick="home()">← Quay lại thành phố</button>
+  <div class="panel">
+    <div class="detail-head">
+      <div class="detail-emoji" id="jobEmoji"></div>
+      <div>
+        <h2 id="jobName"></h2>
+        <p id="jobIntro"></p>
+      </div>
+    </div>
+    <h3>🔍 Cùng khám phá nghề nghiệp</h3>
+    <div class="info-grid" id="jobInfo"></div>
+    <div class="question" id="quizBox">
+      <h3>🧠 Thử tài hiểu biết!</h3>
+      <p id="questionText"></p>
+      <div id="answers"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="btn hidden" id="nextQuestion" onclick="nextQuiz()">Câu tiếp theo →</button>
+    </div>
   </div>
 </section>
 
-<section class="share">
-  <h2>💬 GÓC CHIA SẺ ƯỚC MƠ</h2>
-  <p class="sub">Các thành viên lần lượt chia sẻ và lắng nghe nhau.</p>
-  <div class="questions">
-    <div class="q"><b>Câu 1.</b> Vì sao bạn lại lựa chọn và yêu thích nghề nghiệp này?</div>
-    <div class="q"><b>Câu 2.</b> Điều gì ở nghề nghiệp này khiến bạn cảm thấy hứng thú hoặc ngưỡng mộ?</div>
-    <div class="q"><b>Câu 3.</b> Bạn nghĩ bản thân có những sở thích hoặc điểm mạnh nào phù hợp với nghề nghiệp này?</div>
-    <div class="q"><b>Câu 4.</b> Bạn mong muốn làm được điều gì có ích cho mọi người khi trở thành người làm nghề này?</div>
-    <div class="q"><b>Câu 5.</b> Bạn muốn tìm hiểu thêm điều gì về nghề nghiệp mình yêu thích?</div>
+<section id="explorePage" class="hidden">
+  <div class="panel">
+    <div class="section-title">
+      <h2>🔎 Trạm khám phá nghề nghiệp</h2>
+      <p>Em muốn tìm hiểu nghề nào? Hãy nhập tên nghề vào đây!</p>
+    </div>
+    <div class="search-row">
+      <input id="careerSearch" placeholder="Ví dụ: Phi công, đầu bếp, họa sĩ...">
+      <button onclick="searchCareer()">Khám phá ngay 🚀</button>
+    </div>
+    <div id="searchResult"></div>
   </div>
-  <p style="text-align:center;color:#586b9b;font-size:13px;font-weight:650;margin:14px 0 0">👂 Hãy lắng nghe · 💡 Cùng trao đổi · 💖 Tôn trọng ước mơ của nhau!</p>
 </section>
 
-<section class="reminder"><div class="icon">🌈 🚀</div><h2>ƯỚC MƠ NÀO CŨNG ĐÁNG QUÝ!</h2><p>Mỗi nghề nghiệp đều có giá trị riêng. Hãy tự tin chia sẻ ước mơ, khám phá điều mình yêu thích và từng bước biến ước mơ thành hiện thực!</p></section>
-
-<div class="controls">
-  <button class="secondary" id="prev">← Nghề trước</button>
-  <span class="counter" id="counter">Khu phố 1 / 5</span>
-  <button class="primary" id="next">Nghề tiếp theo →</button>
-</div>
-<footer>THÀNH PHỐ ƯỚC MƠ · CÙNG EM KHÁM PHÁ TƯƠNG LAI</footer>
+<section id="gamePage" class="hidden">
+  <div class="panel">
+    <div class="section-title">
+      <h2>🎮 Đấu trường nghề nghiệp</h2>
+      <p>Hãy kéo dụng cụ vào đúng nghề nghiệp nhé!</p>
+      <span class="score">⭐ Điểm: <span id="gameScore">0</span></span>
+    </div>
+    <h3>1. Các dụng cụ bí mật</h3>
+    <div id="tools"></div>
+    <h3>2. Kéo dụng cụ đến nghề phù hợp</h3>
+    <div class="drop-list" id="dropZones"></div>
+    <p id="gameFeedback" class="feedback"></p>
+    <button class="btn" onclick="resetGame()">🔄 Chơi lại</button>
+  </div>
+</section>
 </main>
+
+<footer>🌈 Thành phố ước mơ – Nơi nuôi dưỡng những ước mơ tương lai! 🌈</footer>
+
 <script>
-const jobs=[
-{emoji:"👩‍🏫",city:"THÀNH PHỐ TRI THỨC",title:"NGHỀ GIÁO VIÊN",slogan:"Người gieo mầm tri thức và chắp cánh ước mơ.",work:"Giáo viên giảng dạy, hướng dẫn học sinh học tập, tổ chức các hoạt động giáo dục và giúp học sinh phát triển kiến thức, kỹ năng.",skills:"Có kiến thức chuyên môn, sự kiên nhẫn, lòng yêu thương học sinh, khả năng giao tiếp và tinh thần trách nhiệm.",value:"Giúp thế hệ trẻ có kiến thức, biết sống tốt và góp phần xây dựng tương lai đất nước.",tools:"Sách, vở, bảng, phấn, máy tính và đồ dùng dạy học.",fun:"Mỗi ngày, giáo viên có cơ hội gặp gỡ, đồng hành và chứng kiến sự tiến bộ của học sinh."},
-{emoji:"👩‍⚕️",city:"THÀNH PHỐ SỨC KHỎE",title:"NGHỀ BÁC SĨ",slogan:"Người chăm sóc sức khỏe và bảo vệ sự sống.",work:"Bác sĩ khám bệnh, tìm hiểu nguyên nhân gây bệnh, tư vấn, điều trị và hướng dẫn mọi người chăm sóc sức khỏe.",skills:"Có kiến thức y học, sự cẩn thận, lòng nhân ái, khả năng quan sát, tinh thần trách nhiệm và bình tĩnh khi xử lý tình huống.",value:"Chăm sóc, bảo vệ và nâng cao sức khỏe cộng đồng, góp phần giúp mọi người có cuộc sống khỏe mạnh.",tools:"Ống nghe, nhiệt kế, máy đo huyết áp, dụng cụ khám bệnh và thiết bị y tế.",fun:"Bác sĩ có thể làm việc ở bệnh viện, phòng khám hoặc tham gia chăm sóc sức khỏe cộng đồng."},
-{emoji:"👨‍🚒",city:"THÀNH PHỐ BÌNH YÊN",title:"NGHỀ LÍNH CỨU HỎA",slogan:"Người dũng cảm bảo vệ con người và tài sản.",work:"Lính cứu hỏa tham gia chữa cháy, cứu người gặp nạn, hỗ trợ xử lý các tình huống khẩn cấp và tuyên truyền phòng cháy, chữa cháy.",skills:"Có sức khỏe tốt, lòng dũng cảm, tinh thần kỷ luật, khả năng phối hợp đồng đội và ý thức trách nhiệm cao.",value:"Bảo vệ tính mạng, tài sản của người dân, góp phần giữ gìn an toàn cho cộng đồng.",tools:"Xe chữa cháy, vòi phun nước, bình chữa cháy, mũ bảo hộ và quần áo chuyên dụng.",fun:"Lính cứu hỏa thường phải phối hợp nhanh chóng và chặt chẽ với đồng đội khi thực hiện nhiệm vụ."},
-{emoji:"👨‍🍳",city:"THÀNH PHỐ HƯƠNG VỊ",title:"NGHỀ ĐẦU BẾP",slogan:"Người sáng tạo nên những món ăn thơm ngon.",work:"Đầu bếp lựa chọn nguyên liệu, sơ chế, chế biến, trình bày món ăn và bảo đảm vệ sinh an toàn thực phẩm.",skills:"Có sự khéo léo, sáng tạo, cẩn thận, khả năng cảm nhận hương vị, tinh thần hợp tác và tính kỷ luật.",value:"Mang đến những bữa ăn ngon, bổ dưỡng, góp phần chăm sóc sức khỏe và làm phong phú văn hóa ẩm thực.",tools:"Dao, thớt, nồi, chảo, bếp, dụng cụ làm bánh và các thiết bị nhà bếp.",fun:"Đầu bếp có thể sáng tạo món ăn mới, kết hợp nguyên liệu và giới thiệu nét đặc sắc của ẩm thực các vùng miền."},
-{emoji:"🎤",city:"THÀNH PHỐ TIN TỨC",title:"NGHỀ PHÓNG VIÊN",slogan:"Người tìm hiểu và lan tỏa những câu chuyện trong cuộc sống.",work:"Phóng viên tìm kiếm thông tin, gặp gỡ và phỏng vấn nhân vật, ghi nhận sự kiện, viết bài hoặc thực hiện các sản phẩm báo chí.",skills:"Có khả năng quan sát, giao tiếp, đặt câu hỏi, viết và trình bày; cần trung thực, khách quan, cẩn thận và có trách nhiệm.",value:"Cung cấp thông tin hữu ích, phản ánh các sự kiện trong cuộc sống và góp phần giúp mọi người hiểu hơn về xã hội.",tools:"Máy ảnh, máy quay, micro, sổ ghi chép, máy tính và thiết bị ghi âm.",fun:"Phóng viên có cơ hội gặp gỡ nhiều người, khám phá nhiều địa điểm và kể lại những câu chuyện đáng chú ý."}
-];
-let current=0;
-const ids={emoji:"emoji",city:"city",title:"title",slogan:"slogan",work:"work",skills:"skills",value:"value",tools:"tools",fun:"fun"};
-function show(i){
- current=(i+jobs.length)%jobs.length;const j=jobs[current];
- for(const k in ids)document.getElementById(ids[k]).textContent=j[k];
- document.querySelectorAll(".job").forEach((b,n)=>{b.classList.toggle("active",n===current);b.setAttribute("aria-pressed",n===current?"true":"false")});
- document.getElementById("counter").textContent=`Khu phố ${current+1} / 5`;
+const jobs = [
+{
+ id:"teacher",name:"Giáo viên",emoji:"👩‍🏫",
+ intro:"Người truyền đạt kiến thức và đồng hành cùng học sinh.",
+ place:"Trường học, trung tâm giáo dục.",
+ tools:"Sách giáo khoa, bảng, phấn, máy tính, giáo án.",
+ work:"Dạy học, hướng dẫn học sinh, tổ chức hoạt động và đánh giá kết quả học tập.",
+ quality:"Yêu thương trẻ em, kiên nhẫn, trách nhiệm, ham học hỏi.",
+ quiz:[
+ ["Giáo viên thường làm việc ở đâu?",["Bệnh viện","Trường học","Công trường","Nông trại"],1],
+ ["Dụng cụ nào thường được giáo viên sử dụng?",["Ống nghe","Bảng và phấn","Máy cày","Búa"],1],
+ ["Đức tính nào cần có ở giáo viên?",["Kiên nhẫn","Cẩu thả","Thiếu trách nhiệm","Ích kỷ"],0]
+ ]
+},
+{
+ id:"doctor",name:"Bác sĩ",emoji:"🧑‍⚕️",
+ intro:"Người khám bệnh, chăm sóc và bảo vệ sức khỏe mọi người.",
+ place:"Bệnh viện, phòng khám, trung tâm y tế.",
+ tools:"Ống nghe, nhiệt kế, khẩu trang, dụng cụ y tế.",
+ work:"Khám bệnh, chẩn đoán, tư vấn và điều trị cho người bệnh.",
+ quality:"Tận tâm, cẩn thận, trách nhiệm, yêu thương con người.",
+ quiz:[
+ ["Bác sĩ thường làm việc ở đâu?",["Trường học","Bệnh viện","Nông trại","Nhà máy"],1],
+ ["Dụng cụ nào gắn với nghề bác sĩ?",["Ống nghe","Búa","Cuốc","Thước kẻ"],0],
+ ["Bác sĩ cần có đức tính nào?",["Vô tâm","Cẩu thả","Tận tâm","Lười biếng"],2]
+ ]
+},
+{
+ id:"engineer",name:"Kỹ sư xây dựng",emoji:"👷",
+ intro:"Người thiết kế, tổ chức và giám sát việc xây dựng công trình.",
+ place:"Công trường, văn phòng thiết kế, công ty xây dựng.",
+ tools:"Bản vẽ, thước đo, máy tính, mũ bảo hộ.",
+ work:"Thiết kế, tính toán, kiểm tra và giám sát công trình.",
+ quality:"Chính xác, sáng tạo, cẩn thận, có tinh thần hợp tác.",
+ quiz:[
+ ["Kỹ sư xây dựng làm việc ở đâu?",["Công trường","Bệnh viện","Nhà bếp","Thư viện"],0],
+ ["Vật dụng nào giúp bảo vệ đầu khi ở công trường?",["Mũ bảo hộ","Ống nghe","Tạp dề","Kính bơi"],0],
+ ["Kỹ sư xây dựng cần làm việc như thế nào?",["Cẩu thả","Chính xác","Vội vàng","Thiếu trách nhiệm"],1]
+ ]
+},
+{
+ id:"farmer",name:"Nông dân",emoji:"👩‍🌾",
+ intro:"Người trồng trọt, chăn nuôi và tạo ra nông sản phục vụ cuộc sống.",
+ place:"Đồng ruộng, trang trại, vườn cây.",
+ tools:"Cuốc, xẻng, bình tưới, máy cày.",
+ work:"Gieo trồng, chăm sóc cây, chăn nuôi và thu hoạch nông sản.",
+ quality:"Chăm chỉ, chịu khó, kiên trì, yêu thiên nhiên.",
+ quiz:[
+ ["Nông dân thường làm việc ở đâu?",["Đồng ruộng","Bệnh viện","Sân bay","Tòa án"],0],
+ ["Dụng cụ nào thường dùng để làm đất?",["Ống nghe","Cuốc","Máy tính bảng","Kính hiển vi"],1],
+ ["Đức tính nào cần có ở người nông dân?",["Lười biếng","Chăm chỉ","Cẩu thả","Ích kỷ"],1]
+ ]
+},
+{
+ id:"police",name:"Công an",emoji:"👮",
+ intro:"Người giữ gìn an ninh, trật tự và bảo vệ cuộc sống bình yên.",
+ place:"Đồn công an, trụ sở công an và các địa bàn công tác.",
+ tools:"Bộ đàm, trang phục ngành, phương tiện công tác.",
+ work:"Bảo đảm an ninh, giữ gìn trật tự, hỗ trợ và bảo vệ người dân.",
+ quality:"Dũng cảm, trung thực, kỷ luật, trách nhiệm.",
+ quiz:[
+ ["Nhiệm vụ quan trọng của công an là gì?",["Dạy học","Giữ gìn an ninh trật tự","Trồng lúa","Xây nhà"],1],
+ ["Dụng cụ nào hỗ trợ liên lạc trong công việc?",["Bộ đàm","Cuốc","Ống nghe","Bình tưới"],0],
+ ["Công an cần có phẩm chất nào?",["Trung thực","Gian dối","Vô trách nhiệm","Cẩu thả"],0]
+ ]
 }
-document.querySelectorAll(".job").forEach(b=>b.addEventListener("click",()=>show(Number(b.dataset.index))));
-document.getElementById("prev").addEventListener("click",()=>show(current-1));
-document.getElementById("next").addEventListener("click",()=>show(current+1));
-show(0);
+];
+
+let currentJob=null, quizIndex=0, score=0, gamePoints=0;
+const $=id=>document.getElementById(id);
+
+function hideAll(){
+ ["homePage","detailPage","explorePage","gamePage"].forEach(id=>$(id).classList.add("hidden"));
+}
+function home(){hideAll();$("homePage").classList.remove("hidden");}
+function showExplore(){hideAll();$("explorePage").classList.remove("hidden");}
+function showGame(){hideAll();$("gamePage").classList.remove("hidden");}
+function renderJobs(){
+ $("careerGrid").innerHTML=jobs.map(j=>`
+ <div class="career-card" onclick="openJob('${j.id}')">
+ <div class="emoji">${j.emoji}</div>
+ <h3>${j.name}</h3>
+ <p>Nhấn để khám phá ✨</p>
+ </div>`).join("");
+}
+function openJob(id){
+ currentJob=jobs.find(j=>j.id===id);
+ quizIndex=0;score=0;
+ hideAll();$("detailPage").classList.remove("hidden");
+ $("jobEmoji").textContent=currentJob.emoji;
+ $("jobName").textContent=currentJob.name;
+ $("jobIntro").textContent=currentJob.intro;
+ $("jobInfo").innerHTML=[
+ ["🏢 Nơi làm việc",currentJob.place],
+ ["🧰 Dụng cụ",currentJob.tools],
+ ["📋 Công việc chính",currentJob.work],
+ ["💖 Đức tính cần có",currentJob.quality]
+ ].map(x=>`<div class="info"><b>${x[0]}</b>${x[1]}</div>`).join("");
+ renderQuiz();
+}
+function renderQuiz(){
+ const q=currentJob.quiz[quizIndex];
+ $("questionText").textContent=(quizIndex+1)+". "+q[0];
+ $("answers").innerHTML=q[1].map((a,i)=>
+ `<button class="answer" onclick="answerQuiz(${i})">${"ABCD"[i]}. ${a}</button>`
+ ).join("");
+ $("feedback").textContent="";
+ $("nextQuestion").classList.add("hidden");
+}
+function answerQuiz(index){
+ const q=currentJob.quiz[quizIndex];
+ const buttons=$("answers").querySelectorAll("button");
+ buttons.forEach((b,i)=>{
+ b.disabled=true;
+ if(i===q[2])b.classList.add("correct");
+ if(i===index && index!==q[2])b.classList.add("wrong");
+ });
+ if(index===q[2]){
+ score++;$("feedback").textContent="🎉 Chính xác! Em thật giỏi!";
+ $("feedback").style.color="#239b65";
+ }else{
+ $("feedback").textContent="💡 Chưa đúng rồi! Đáp án đúng là: "+q[1][q[2]];
+ $("feedback").style.color="#d36a52";
+ }
+ $("nextQuestion").classList.remove("hidden");
+ $("nextQuestion").textContent=quizIndex===2?"Xem kết quả 🏆":"Câu tiếp theo →";
+}
+function nextQuiz(){
+ if(quizIndex<currentJob.quiz.length-1){
+ quizIndex++;renderQuiz();
+ }else{
+ $("quizBox").innerHTML=`
+ <h2>🏆 Hoàn thành thử thách!</h2>
+ <p>Em đã trả lời đúng <b>${score}/3</b> câu hỏi về nghề ${currentJob.name}.</p>
+ <p>${score===3?"Tuyệt vời! Em đã trở thành chuyên gia nghề nghiệp!":"Hãy tiếp tục khám phá để hiểu thêm về nghề nghiệp nhé!"}</p>
+ <button class="btn" onclick="openJob('${currentJob.id}')">🔄 Chơi lại</button>
+ <button class="btn" onclick="home()">Về thành phố</button>`;
+ }
+}
+function searchCareer(){
+ const name=$("careerSearch").value.trim();
+ if(!name){alert("Em hãy nhập tên nghề muốn khám phá nhé!");return;}
+ const key=name.toLowerCase();
+ const found=jobs.find(j=>j.name.toLowerCase().includes(key)||key.includes(j.name.toLowerCase()));
+ if(found){
+ $("searchResult").innerHTML=`
+ <div class="info" style="margin-top:20px">
+ <h2>${found.emoji} ${found.name}</h2>
+ <p>${found.intro}</p>
+ <p><b>🏢 Nơi làm việc:</b> ${found.place}</p>
+ <p><b>🧰 Dụng cụ:</b> ${found.tools}</p>
+ <p><b>📋 Công việc:</b> ${found.work}</p>
+ <p><b>💖 Đức tính:</b> ${found.quality}</p>
+ <button class="btn" onclick="openJob('${found.id}')">Làm thử thách nghề này</button>
+ </div>`;
+ }else{
+ $("searchResult").innerHTML=`
+ <div class="info" style="margin-top:20px">
+ <h2>🔎 Nghề ${escapeHTML(name)}</h2>
+ <p><b>🏢 Nơi làm việc:</b> Có thể là cơ quan, doanh nghiệp hoặc cơ sở chuyên môn tùy nghề.</p>
+ <p><b>🧰 Dụng cụ:</b> Tùy công việc, người lao động sử dụng các thiết bị và công cụ chuyên dụng.</p>
+ <p><b>📋 Công việc chính:</b> Thực hiện những nhiệm vụ chuyên môn để tạo ra sản phẩm hoặc cung cấp dịch vụ.</p>
+ <p><b>💖 Đức tính cần có:</b> Chăm chỉ, trách nhiệm, trung thực, cẩn thận và ham học hỏi.</p>
+ <p>🌱 Đây là thông tin định hướng chung. Em hãy tìm hiểu thêm về nghề này qua sách, thầy cô và người đang làm nghề nhé!</p>
+ </div>`;
+ }
+}
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+const gameItems=[
+ {tool:"📚 Sách giáo khoa",job:"teacher"},
+ {tool:"🩺 Ống nghe",job:"doctor"},
+ {tool:"📐 Bản vẽ",job:"engineer"},
+ {tool:"🌱 Cuốc",job:"farmer"},
+ {tool:"📻 Bộ đàm",job:"police"}
+];
+function resetGame(){
+ gamePoints=0;$("gameScore").textContent=gamePoints;
+ $("gameFeedback").textContent="";
+ $("tools").innerHTML=gameItems.map((x,i)=>
+ `<span class="tool" draggable="true" id="tool${i}" data-job="${x.job}">${x.tool}</span>`
+ ).join("");
+ $("dropZones").innerHTML=jobs.map(j=>
+ `<div class="drop-item" data-job="${j.id}">
+ <div style="font-size:30px">${j.emoji}</div><b>${j.name}</b>
+ <div class="drop-hint">Thả dụng cụ vào đây</div>
+ </div>`).join("");
+ document.querySelectorAll(".tool").forEach(el=>{
+ el.addEventListener("dragstart",e=>e.dataTransfer.setData("text",el.id));
+ });
+ document.querySelectorAll(".drop-item").forEach(zone=>{
+ zone.addEventListener("dragover",e=>{e.preventDefault();zone.classList.add("over")});
+ zone.addEventListener("dragleave",()=>zone.classList.remove("over"));
+ zone.addEventListener("drop",e=>{
+ e.preventDefault();zone.classList.remove("over");
+ const toolId=e.dataTransfer.getData("text");
+ const tool=$(toolId);
+ if(!tool||tool.dataset.used)return;
+ if(tool.dataset.job===zone.dataset.job){
+ gamePoints++;
+ $("gameScore").textContent=gamePoints;
+ $("gameFeedback").textContent="🎉 Chính xác! Em đã ghép đúng dụng cụ!";
+ zone.querySelector(".drop-hint").textContent=tool.textContent+" ✓";
+ tool.dataset.used="true";tool.style.opacity=".35";
+ }else{
+ $("gameFeedback").textContent="💡 Chưa đúng, hãy thử lại nhé!";
+ }
+ if(gamePoints===5)$("gameFeedback").textContent="🏆 Xuất sắc! Em đã hoàn thành tất cả thử thách!";
+ });
+ });
+}
+renderJobs();
+resetGame();
 </script>
 </body>
 </html>
